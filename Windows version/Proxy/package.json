@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@grpc/grpc-js": "^1.12.5",
+    "proxy": "file:",
+    "ProxyService.js": "file:"
+  },
+  "name": "ProxyService.js",
+  "version": "1.0.0",
+  "main": "ProxyService.js",
+  "scripts": {
+    "start": "node ProxyService.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Cappe",
+  "license": "",
+  "description": ""
+}

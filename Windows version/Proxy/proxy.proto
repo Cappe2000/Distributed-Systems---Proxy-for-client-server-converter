@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package proxy;
+
+// Import the server proto to reuse definitions
+import "../JavaServer/src/main/proto/conversion.proto";
+
+service ProxyService {
+  // RPC to handle image conversion requests (forwarded to Converter service)
+  rpc fileConvert (stream conversion.ConversionRequest) returns (stream conversion.ConversionReply);
+
+  // RPC to register for Converter availability notifications
+  rpc registerForNotifications (NotificationRequest) returns (NotificationReply);
+
+  // RPC to receive a status update (used for client-server notification flow)
+  rpc notifyStatus (StatusNotification) returns (Ack);
+
+}
+
+// Notification request message
+message NotificationRequest {
+  string address = 1; // Client's IP address
+  int32 port = 2;     // Client's port
+}
+
+// Notification reply message
+message NotificationReply {
+  bool success = 1;
+  string message = 2;
+}
+
+// Notification messages
+message StatusNotification {
+  string status = 1; 
+}
+
+message Ack {
+  bool success = 1;
+}
+
+message Empty {}
+
+message HealthResponse {
+    bool isHealthy = 1;
+}
